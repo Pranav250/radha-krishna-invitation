@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>राधाकृष्ण नृत्य पथक - ४० वा वर्धापन दिन</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans Devanagari", Mangal, sans-serif;
+        background: #19002d;
+        color: white;
+      }
+
+      /* FIRST PAGE */
+
+      #frontPage {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        background:
+          linear-gradient(rgba(35, 0, 55, 0.18), rgba(35, 0, 55, 0.3)),
+          url("./invitation-bg.png") center center / cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        gap: 15px;
+      }
+
+      .banner {
+        width: 100%;
+        height: auto;
+        width: min(92vw, 540px);
+        max-width: 100%;
+        max-height: calc(100svh - 105px);
+        object-fit: contain;
+        object-position: center;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+      }
+
+      /* NEXT BUTTON */
+
+      .nextButton {
+        padding: 16px 30px;
+        width: 90%;
+        max-width: 380px;
+        border: 3px solid #fff0ad;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35, #ffe78a);
+        color: #57002e;
+        font-size: 18px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow:
+          0 0 10px #ffd700,
+          0 0 25px #ffcc33,
+          0 0 45px rgba(255, 215, 0, 0.7);
+        animation: buttonGlow 1.5s infinite alternate;
+        transition: 0.3s;
+      }
+
+      .nextButton:hover {
+        transform: scale(1.08);
+        background: linear-gradient(135deg, #ffffff, #ffd65c);
+        box-shadow:
+          0 0 20px #fff,
+          0 0 45px #ffd700;
+      }
+
+      @keyframes buttonGlow {
+        from {
+          box-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #ffcc33;
+          transform: scale(1);
+        }
+        to {
+          box-shadow:
+            0 0 20px #fff0a0,
+            0 0 40px #ffd700,
+            0 0 60px #ff9900;
+          transform: scale(1.04);
+        }
+      }
+
+      /* SECOND PAGE */
+
+      #secondPage {
+        display: none;
+        min-height: 100vh;
+        color: #54213b;
+        background:
+          linear-gradient(rgba(255, 250, 229, 0.18), rgba(255, 250, 229, 0.24)),
+          url("./invitation-bg.png") center center / cover no-repeat;
+        background-attachment: fixed;
+        position: relative;
+        isolation: isolate;
+      }
+
+      /* Match the first page's cream-and-gold invitation theme */
+      #secondPage > header {
+        background: rgba(255, 248, 224, 0.42);
+        backdrop-filter: blur(2px);
+      }
+      #secondPage .title-with-logos h1 {
+        color: #7a174f;
+      }
+      #secondPage header h2,
+      #secondPage section h2 {
+        color: #8f2348;
+      }
+      #secondPage header p {
+        color: #7b3150;
+      }
+      #secondPage .message,
+      #secondPage .location-text {
+        color: #54213b;
+      }
+      #secondPage .card {
+        background: rgba(255, 252, 239, 0.78);
+        color: #54213b;
+        border: 1px solid #c99a38;
+        box-shadow: 0 4px 14px rgba(99, 47, 15, 0.12);
+      }
+      #secondPage .card h3 {
+        color: #8f2348;
+      }
+      #secondPage footer {
+        background: rgba(83, 20, 54, 0.92);
+        color: #fff0c5;
+      }
+
+      /* Falling peacock feathers - decorative and non-interactive */
+      #featherRain {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 99999;
+        isolation: isolate;
+      }
+
+      /* Keep all page content above the falling feathers. */
+      #frontPage > *,
+      #secondPage > *,
+      #programOutlinePage > *,
+      #memoriesPage > *,
+      #nextEventPage > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Allow the feather layer to sit between the background and page content. */
+      #secondPage {
+        isolation: auto;
+      }
+      .falling-feather {
+        position: absolute;
+        top: -22vh;
+        left: var(--left);
+        width: var(--size);
+        height: auto;
+        opacity: 0;
+        filter: drop-shadow(0 3px 5px rgba(70, 35, 15, 0.24));
+        animation: featherFall var(--duration) linear var(--delay) infinite;
+        will-change: transform, opacity;
+
+        filter: brightness(0.62) saturate(1.35)
+          drop-shadow(0 2px 5px rgba(0, 35, 20, 0.55));
+      }
+      @keyframes featherFall {
+        0% {
+          transform: translate3d(0, -10vh, 0) rotate(-25deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.92;
+        }
+        85% {
+          opacity: 0.82;
+        }
+        100% {
+          transform: translate3d(var(--drift), 125vh, 0) rotate(var(--spin));
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .falling-feather {
+          animation-duration: 24s !important;
+        }
+      }
+
+      /* HEADER */
+
+      header {
+        text-align: center;
+        padding: 55px 15px;
+        background: radial-gradient(circle, #72008a, #21003b);
+      }
+
+      /* LOGOS WITH TITLE */
+
+      .title-with-logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px;
+        width: 100%;
+      }
+
+      .title-with-logos img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: white;
+        border: 2px solid #ffdf85;
+        flex-shrink: 0;
+      }
+
+      .title-with-logos h1 {
+        color: #ffdf85;
+        font-size: 30px;
+        margin: 0;
+        text-align: center;
+      }
+
+      header h2 {
+        color: white;
+        font-size: 25px;
+        margin-top: 15px;
+      }
+
+      header p {
+        color: #ffe4a1;
+        margin-top: 15px;
+      }
+
+      /* SECTIONS */
+
+      section {
+        padding: 45px 20px;
+        text-align: center;
+      }
+
+      section h2 {
+        color: #ffdf85;
+        margin-bottom: 20px;
+        font-size: 28px;
+      }
+
+      .message {
+        font-size: 18px;
+        line-height: 2;
+        max-width: 700px;
+        margin: auto;
+      }
+
+      /* Reduce space below the second-page invitation heading */
+      #secondPage > header {
+        padding-bottom: 4px;
+      }
+
+      #secondPage > header p {
+        margin-bottom: 0;
+      }
+
+      #secondPage > section {
+        padding-top: 8px;
+      }
+
+      @media screen and (max-width: 600px) {
+        #secondPage > section {
+          padding-top: 5px;
+        }
+      }
+
+      /* SECOND PAGE - ROYAL INVITATION MESSAGE */
+      #secondPage .invitation-message-card {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 30px 24px;
+        text-align: center;
+        background: rgba(255, 250, 230, 0.88);
+        border: 2px solid #d4a33b;
+        border-radius: 18px;
+        box-shadow: 0 5px 22px rgba(90, 35, 20, 0.18);
+      }
+
+      #secondPage .invitation-message-card .main-title {
+        color: #70105b;
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1.8;
+        margin-bottom: 22px;
+      }
+
+      #secondPage .invitation-message-card .main-text {
+        color: #49304d;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 2.1;
+        max-width: 760px;
+        margin: auto;
+      }
+
+      #secondPage .invitation-message-card .organization {
+        color: #a12638;
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      #secondPage .invitation-message-card .guru-name {
+        display: block;
+        color: #9b183d;
+        font-size: 25px;
+        font-weight: 900;
+        margin: 14px 0 5px;
+      }
+
+      #secondPage .invitation-message-card .guru-subtitle {
+        color: #40345e;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      #secondPage .invitation-message-card .event-date {
+        color: #a12e32;
+        font-weight: 900;
+      }
+
+      #secondPage .invitation-message-card .closing-message {
+        color: #70105b;
+        font-size: 22px;
+        font-weight: 900;
+        line-height: 1.8;
+        margin-top: 25px;
+      }
+
+      @media screen and (max-width: 600px) {
+        #secondPage .invitation-message-card {
+          padding: 22px 13px;
+        }
+        #secondPage .invitation-message-card .main-title {
+          font-size: 21px;
+        }
+        #secondPage .invitation-message-card .main-text {
+          font-size: 16px;
+          line-height: 2;
+        }
+        #secondPage .invitation-message-card .organization {
+          font-size: 19px;
+        }
+        #secondPage .invitation-message-card .guru-name {
+          font-size: 21px;
+        }
+        #secondPage .invitation-message-card .guru-subtitle {
+          font-size: 15px;
+        }
+        #secondPage .invitation-message-card .closing-message {
+          font-size: 19px;
+        }
+      }
+
+      /* EVENT DETAILS */
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 600px;
+        margin: 25px auto;
+      }
+
+      .card {
+        padding: 20px 10px;
+        border: 1px solid #ffd875;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .card span {
+        display: block;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .card h3 {
+        color: #ffdf85;
+        font-size: 17px;
+      }
+
+      .card p {
+        margin-top: 8px;
+      }
+
+      /* LOCATION SECTION */
+
+      .location-section {
+        max-width: 750px;
+        margin: auto;
+      }
+
+      .location-text {
+        font-size: 17px;
+        line-height: 1.9;
+        margin-bottom: 20px;
+      }
+
+      .map-frame {
+        width: 100%;
+        height: 300px;
+        border: 2px solid #ffdf85;
+        border-radius: 15px;
+        display: block;
+      }
+
+      /* MAP BUTTON */
+
+      .map-btn {
+        display: block;
+        width: 90%;
+        max-width: 350px;
+        margin: 20px auto;
+        padding: 15px 18px;
+        border: 2px solid #fff0ad;
+        border-radius: 40px;
+        background: linear-gradient(135deg, #ffdf85, #ffbd35);
+        color: #57002e;
+        font-size: 17px;
+        font-weight: 900;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow:
+          0 0 12px #ffd700,
+          0 0 25px rgba(255, 215, 0, 0.4);
+        transition: 0.3s;
+      }
+
+      .map-btn:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 20px #ffd700;
+      }
+
+      /* HIGHLIGHTED MEMORIES BUTTON */
+
+      /* WHATSAPP INVITATION SHARE BUTTON */
+      .whatsapp-share-btn {
+        display: block;
+        width: 90%;
+        max-width: 380px;
+        margin: 22px auto;
+        padding: 16px 20px;
+        border: 2px solid #b8f5c5;
+        border-radius: 45px;
+        background: linear-gradient(135deg, #25d366, #128c4a);
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 900;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 0 14px rgba(37, 211, 102, 0.55);
+        transition: 0.3s;
+      }
+
+      .whatsapp-share-btn:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 22px rgba(37, 211, 102, 0.8);
+      }
+
+      .memories-btn {
+        display: block;
+        width: 90%;
+        max-width: 340px;
+        margin: 0 auto 30px;
+        padding: 16px 25px;
+
+        border: 3px solid #ffffff;
+        border-radius: 50px;
+
+        background: linear-gradient(135deg, #fff2a8, #ffbd35, #ffe78a);
+        color: #57002e;
+
+        font-size: 19px;
+        font-weight: 900;
+        cursor: pointer;
+
+        box-shadow:
+          0 0 12px #ffd700,
+          0 0 25px #ffcc33,
+          0 0 40px rgba(255, 215, 0, 0.7);
+
+        animation: memoriesGlow 1.5s infinite alternate;
+        transition: 0.3s;
+      }
+
+      .memories-btn:hover {
+        transform: scale(1.06);
+        box-shadow:
+          0 0 20px #fff0a0,
+          0 0 45px #ffd700;
+      }
+
+      @keyframes memoriesGlow {
+        from {
+          box-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #ffcc33;
+          transform: scale(1);
+        }
+        to {
+          box-shadow:
+            0 0 20px #fff0a0,
+            0 0 40px #ffd700,
+            0 0 55px #ff9900;
+          transform: scale(1.04);
+        }
+      }
+
+      .memories-page-header {
+        text-align: center;
+        padding: 30px 15px 15px;
+        background: radial-gradient(circle, #72008a, #21003b);
+      }
+      .back-to-invite {
+        display: inline-block;
+        margin: 18px auto 0;
+        padding: 11px 22px;
+        border: 2px solid #fff0ad;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35);
+        color: #57002e;
+        font-weight: 900;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      /* PHOTO GALLERY */
+      #memoriesPage {
+        display: none;
+        min-height: 100vh;
+        padding-bottom: 30px;
+        color: #54213b;
+        background:
+          linear-gradient(rgba(255, 250, 229, 0.18), rgba(255, 250, 229, 0.24)),
+          url("./invitation-bg.png") center center / cover no-repeat;
+        background-attachment: fixed;
+      }
+
+      /* Keep the memories page header and gallery card in the same cream-gold theme. */
+      #memoriesPage .memories-page-header {
+        background: rgba(255, 248, 224, 0.42);
+        backdrop-filter: blur(2px);
+      }
+
+      #memoriesPage .memories-page-header h1,
+      #memoriesPage .memories-page-header h2 {
+        color: #7a174f;
+      }
+
+      #memoriesSection {
+        background: rgba(255, 250, 230, 0.88);
+        border: 2px solid #d4a33b;
+        box-shadow: 0 5px 22px rgba(90, 35, 20, 0.18);
+      }
+
+      #memoriesSection h2,
+      #memoriesSection .memory-message,
+      #memoriesSection .gallery-hint {
+        color: #70105b;
+      }
+
+      #memoriesSection {
+        display: block;
+        max-width: 1100px;
+        margin: 10px auto 35px;
+        padding: 35px 20px;
+        background: rgba(255, 250, 230, 0.88);
+        border: 2px solid #d4a33b;
+        border-radius: 20px;
+        box-shadow: 0 5px 22px rgba(90, 35, 20, 0.18);
+      }
+
+      #memoriesSection h2 {
+        color: #7a174f;
+      }
+      .memory-message {
+        font-size: 17px;
+        line-height: 2;
+        max-width: 700px;
+        margin: 0 auto 24px;
+      }
+      .gallery-viewport {
+        overflow: hidden;
+        width: 100%;
+      }
+      .gallery-track {
+        display: flex;
+        width: 100%;
+        transition: transform 0.8s ease;
+      }
+      .memory-page {
+        flex: 0 0 100%;
+        width: 100%;
+        display: grid;
+        /* प्रत्येक स्लाइडमध्ये नेहमी २ x २ = ४ फोटो */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 5px;
+      }
+      .memory-card {
+        min-width: 0;
+        border: 2px solid #ffdf85;
+        border-radius: 14px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.09);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .memory-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      }
+      .memory-photo-wrap {
+        height: 210px;
+        background: linear-gradient(135deg, #4b1761, #230039);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .memory-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .photo-placeholder {
+        padding: 12px;
+        color: #ffe7a5;
+        line-height: 1.8;
+      }
+      .memory-year {
+        padding: 11px 8px;
+        color: #ffdf85;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .gallery-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 20px;
+      }
+      .gallery-arrow,
+      .lightbox-arrow,
+      .lightbox-close {
+        border: 1px solid #fff0ad;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35);
+        color: #57002e;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+      }
+      .gallery-arrow {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 22px;
+      }
+      .gallery-dots {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .gallery-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid #ffdf85;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+      .gallery-dot.active {
+        background: #ffdf85;
+      }
+      .gallery-hint {
+        color: #ffe4a1;
+        font-size: 13px;
+        margin-top: 13px;
+      }
+
+      /* THIRD PAGE - PROGRAM OUTLINE */
+      #programOutlinePage {
+        display: none;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 22px 12px 35px;
+        text-align: center;
+        background:
+          linear-gradient(rgba(255, 250, 229, 0.18), rgba(255, 250, 229, 0.24)),
+          url("./invitation-bg.png") center center / cover no-repeat;
+        background-attachment: fixed;
+        color: #54213b;
+      }
+
+      .program-outline-title {
+        color: #7a174f;
+        font-size: 27px;
+        font-weight: 900;
+        margin: 10px auto 18px;
+      }
+
+      .program-outline-banner {
+        display: block;
+        width: min(94%, 680px);
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto 22px;
+        border: 3px solid #c99a38;
+        border-radius: 12px;
+        background: #fffbea;
+        box-shadow: 0 6px 22px rgba(80, 35, 15, 0.22);
+      }
+
+      .program-outline-back-btn,
+      .program-outline-open-btn {
+        display: block;
+        width: min(90%, 390px);
+        margin: 22px auto 8px;
+        padding: 15px 20px;
+        border: 2px solid #fff0ad;
+        border-radius: 45px;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35, #ffe78a);
+        color: #57002e;
+        font-size: 17px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(212, 163, 59, 0.45);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .program-outline-open-btn:hover,
+      .program-outline-back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(212, 163, 59, 0.65);
+      }
+
+      @media screen and (max-width: 600px) {
+        #programOutlinePage {
+          padding: 16px 6px 28px;
+        }
+        .program-outline-title {
+          font-size: 22px;
+        }
+        .program-outline-banner {
+          width: 98%;
+          border-width: 2px;
+        }
+        .program-outline-open-btn,
+        .program-outline-back-btn {
+          font-size: 15px;
+          padding: 13px 15px;
+        }
+      }
+
+      /* NEXT EVENT BUTTON AND PAGE */
+      .next-event-btn {
+        display: block;
+        width: 90%;
+        max-width: 430px;
+        margin: 32px auto 10px;
+        padding: 16px 20px;
+        border: 3px solid #fff0ad;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35, #ffe78a);
+        color: #57002e;
+        font-size: 18px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow:
+          0 0 12px #ffd700,
+          0 0 30px #ffcc33;
+        animation: memoriesGlow 1.5s infinite alternate;
+        transition: 0.3s;
+      }
+
+      .next-event-btn:hover {
+        transform: scale(1.05);
+        box-shadow:
+          0 0 20px #fff0a0,
+          0 0 45px #ffd700;
+      }
+
+      #nextEventPage {
+        display: none;
+        min-height: 100vh;
+        padding-bottom: 35px;
+        background:
+          linear-gradient(rgba(28, 0, 45, 0.86), rgba(55, 0, 72, 0.88)),
+          url("./invitation-bg.png") center center / cover fixed;
+        text-align: center;
+      }
+
+      .event-banner {
+        display: block;
+        width: 95%;
+        max-width: 1000px;
+        height: auto;
+        margin: 25px auto;
+        border: 2px solid #ffdf85;
+        border-radius: 15px;
+        box-shadow: 0 0 22px rgba(255, 215, 0, 0.3);
+      }
+
+      .event-back-btn {
+        display: inline-block;
+        margin: 18px auto;
+        padding: 12px 22px;
+        border: 2px solid #fff0ad;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #fff2a8, #ffbd35);
+        color: #57002e;
+        font-weight: 900;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      @media screen and (max-width: 600px) {
+        .next-event-btn {
+          font-size: 16px;
+          padding: 14px 15px;
+        }
+        .event-banner {
+          width: 96%;
+        }
+      }
+
+      /* PHOTO LIGHTBOX */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(8, 0, 15, 0.94);
+        align-items: center;
+        justify-content: center;
+        padding: 55px 65px 35px;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox-content {
+        max-width: min(1000px, 90vw);
+        max-height: 82vh;
+        text-align: center;
+      }
+      .lightbox-content img {
+        max-width: 100%;
+        max-height: 74vh;
+        object-fit: contain;
+        border: 2px solid #ffdf85;
+        border-radius: 12px;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+      }
+      .lightbox-caption {
+        color: #ffdf85;
+        font-size: 19px;
+        font-weight: 800;
+        margin-top: 12px;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 18px;
+        right: 22px;
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        font-size: 24px;
+      }
+      .lightbox-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 55px;
+        border-radius: 12px;
+        font-size: 27px;
+      }
+      .lightbox-prev {
+        left: 12px;
+      }
+      .lightbox-next {
+        right: 12px;
+      }
+      body.lightbox-open {
+        overflow: hidden;
+      }
+
+      /* FOOTER */
+
+      footer {
+        padding: 30px 15px;
+        text-align: center;
+        background: #10001f;
+        color: #ffe4a1;
+        line-height: 2;
+      }
+
+      /* MOBILE RESPONSIVE */
+
+      @media screen and (max-width: 600px) {
+        #frontPage {
+          width: 100%;
+          min-height: 100svh;
+          padding: 8px 5px;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .banner {
+          width: min(100%, 430px);
+          height: auto;
+          max-height: calc(100svh - 95px);
+          object-fit: contain;
+          border-radius: 4px;
+        }
+
+        .nextButton {
+          width: 90%;
+          max-width: 320px;
+          padding: 14px 15px;
+          font-size: 16px;
+        }
+
+        header {
+          padding: 40px 8px;
+        }
+
+        .title-with-logos {
+          gap: 6px;
+          padding: 5px 0;
+        }
+
+        .title-with-logos img {
+          width: 62px;
+          height: 62px;
+        }
+
+        .title-with-logos h1 {
+          font-size: 19px;
+        }
+
+        header h2 {
+          font-size: 21px;
+        }
+
+        section {
+          padding: 40px 15px;
+        }
+
+        section h2 {
+          font-size: 24px;
+        }
+
+        .message {
+          font-size: 16px;
+        }
+
+        .details {
+          gap: 10px;
+        }
+
+        .card {
+          padding: 16px 5px;
+        }
+
+        .card h3 {
+          font-size: 14px;
+        }
+
+        .card p {
+          font-size: 14px;
+        }
+
+        .map-frame {
+          height: 260px;
+        }
+
+        .map-btn {
+          font-size: 15px;
+        }
+
+        .memories-btn {
+          font-size: 17px;
+          padding: 14px 15px;
+        }
+        #memoriesSection {
+          padding: 28px 10px;
+          margin-left: 8px;
+          margin-right: 8px;
+        }
+        .memories-page-header {
+          padding: 25px 8px 12px;
+        }
+        .back-to-invite {
+          font-size: 14px;
+          padding: 10px 16px;
+        }
+        .memory-page {
+          gap: 9px;
+        }
+        .memory-photo-wrap {
+          height: 145px;
+        }
+        .memory-year {
+          font-size: 14px;
+          padding: 9px 4px;
+        }
+        .lightbox {
+          padding: 60px 48px 25px;
+        }
+        .lightbox-arrow {
+          width: 36px;
+          height: 48px;
+        }
+        .lightbox-prev {
+          left: 5px;
+        }
+        .lightbox-next {
+          right: 5px;
+        }
+      }
+      @media screen and (max-width: 420px) {
+        .memory-page {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .memory-photo-wrap {
+          height: 125px;
+        }
+      }
+
+      @media screen and (max-width: 360px) {
+        .title-with-logos {
+          gap: 4px;
+        }
+
+        .title-with-logos img {
+          width: 54px;
+          height: 54px;
+        }
+
+        .title-with-logos h1 {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="featherRain" aria-hidden="true"></div>
+
+    <!-- FIRST PAGE - BANNER -->
+
+    <div id="frontPage">
+      <img
+        src="./radhakrishna-banner-hd.png"
+        alt="Radha Krishna Invitation"
+        class="banner"
+      />
+
+      <button class="nextButton" onclick="goNext()">
+        कार्यक्रमाची माहिती पाहण्यासाठी येथे क्लिक करा ➜
+      </button>
+    </div>
+
+    <!-- SECOND PAGE -->
+
+    <div id="secondPage">
+      <!-- HEADER WITH TWO LOGOS -->
+
+      <header>
+        <div class="title-with-logos">
+          <img src="./logo1.jpeg" alt="RK Logo" />
+
+          <h1>राधाकृष्ण नृत्य पथक</h1>
+
+          <img src="./logo2.jpeg" alt="Radha Krishna Logo" />
+        </div>
+
+        <h2>४० वा वर्धापन दिन सोहळा</h2>
+
+        <p>🙏 सस्नेह निमंत्रण 🙏</p>
+      </header>
+
+      <!-- INVITATION MESSAGE -->
+
+      <section>
+        <div class="invitation-message-card">
+          <h2 class="main-title">
+            💐 ॥ सत्य संकल्पाचा दाता नारायण ।<br />
+            सर्व करी पूर्ण मनोरथ ॥ 💐
+          </h2>
+
+          <p class="main-text">
+            <span class="organization">
+              राधा कृष्ण सेवा संस्था (रजि.) रेववाडी
+            </span>
+            यांच्या मार्गदर्शनाने
+            <br /><br />
+
+            <span class="organization">राधा कृष्ण नृत्य पथक</span>
+            चतुर्थ दशक वर्धापन दिन महोत्सवी वर्ष
+            <br /><br />
+
+            <span class="guru-name">
+              प. पू. सद्गुरु श्री दादामहाराज मोरे माऊली
+            </span>
+            <span class="guru-subtitle">
+              (अधिष्ठानपती श्री संत ज्ञानेश्वर मोरे माऊली)
+            </span>
+            <br />
+
+            यांच्या अध्यक्षतेखाली
+            <span class="event-date">
+              शनिवार दिनांक २६ डिसेंबर २०२६ रोजी सायंकाळी ६.०० ते ७.०० वाजता
+            </span>
+            संपन्न होणार आहे.
+          </p>
+
+          <p class="closing-message">
+            🙏 आपली उपस्थिती हीच आमच्यासाठी<br />
+            अनमोल भेट! ❤️
+          </p>
+        </div>
+      </section>
+
+      <!-- EVENT DETAILS -->
+
+      <section>
+        <h2>🎉 कार्यक्रमाची माहिती</h2>
+
+        <div class="details">
+          <div class="card">
+            <span>📅</span>
+            <h3>दिनांक</h3>
+            <p>२६ डिसेंबर २०२६</p>
+          </div>
+
+          <div class="card">
+            <span>🕙</span>
+            <h3>वेळ</h3>
+            <p>सकाळी ०७:०० वाजता</p>
+          </div>
+
+          <div class="card">
+            <span>📍</span>
+            <h3>ठिकाण</h3>
+            <p>कोतवाल रेववाडी</p>
+          </div>
+
+          <div class="card">
+            <span>🏡</span>
+            <h3>तालुका व जिल्हा</h3>
+            <p>पोलादपूर, रायगड</p>
+          </div>
+        </div>
+
+        <button class="memories-btn" onclick="showProgramOutline()">
+          📜 कार्यक्रमाची रूपरेषा पाहण्यासाठी येथे क्लिक करा ➜
+        </button>
+      </section>
+
+      <!-- GOOGLE MAP LOCATION -->
+
+      <section class="location-section">
+        <!-- HIGHLIGHTED MEMORIES BUTTON ON TOP -->
+
+        <button class="memories-btn" onclick="showMemories()">
+          📸 जुन्या आठवणी पाहण्यासाठी येथे क्लिक करा
+        </button>
+
+        <h2>📍 कार्यक्रमाचे ठिकाण</h2>
+
+        <p class="location-text">
+          कोतवाल (रेववाडी), पोलादपूर,<br />
+          जिल्हा रायगड, महाराष्ट्र
+        </p>
+
+        <!-- SATELLITE MAP -->
+
+        <iframe
+          class="map-frame"
+          src="https://maps.google.com/maps?q=17.8998088,73.4916714&t=k&z=18&output=embed"
+          width="100%"
+          height="300"
+          style="border: 0; border-radius: 15px"
+          allowfullscreen
+          loading="lazy"
+        >
+        </iframe>
+
+        <a
+          class="map-btn"
+          href="https://www.google.com/maps/dir/?api=1&destination=17.8998088,73.4916714"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📍 Google Map वर ठिकाण पहा
+        </a>
+
+        <button
+          class="whatsapp-share-btn"
+          type="button"
+          onclick="shareInvitationOnWhatsApp()"
+        >
+          💚 WhatsApp वर निमंत्रण पाठवा
+        </button>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>
+        <p>🙏 आपले सहर्ष स्वागत आहे 🙏</p>
+        <p>राधाकृष्ण नृत्य पथक</p>
+        <p>४० वर्षांची गौरवशाली परंपरा ❤️</p>
+      </footer>
+    </div>
+
+    <!-- THIRD PAGE - PROGRAM OUTLINE BANNER -->
+    <div id="programOutlinePage">
+      <h2 class="program-outline-title">📜 कार्यक्रमाची रूपरेषा 📜</h2>
+      <img
+        class="program-outline-banner"
+        src="./program_schedule_banner.png"
+        alt="राधा कृष्ण नृत्य पथक कार्यक्रमाची रूपरेषा"
+      />
+      <button
+        class="program-outline-back-btn"
+        onclick="backToInvitationFromProgram()"
+      >
+        ← कार्यक्रमाच्या माहितीकडे परत जा
+      </button>
+    </div>
+
+    <!-- SEPARATE MEMORIES PAGE -->
+    <div id="memoriesPage">
+      <header class="memories-page-header">
+        <div class="title-with-logos">
+          <img src="./logo1.jpeg" alt="RK Logo" />
+          <h1>राधाकृष्ण नृत्य पथक</h1>
+          <img src="./logo2.jpeg" alt="Radha Krishna Logo" />
+        </div>
+        <h2>४० वर्षांच्या आठवणी</h2>
+        <button class="back-to-invite" onclick="backToInvitation()">
+          ← कार्यक्रमाच्या माहितीकडे परत जा
+        </button>
+      </header>
+
+      <!-- MEMORIES PHOTO GALLERY -->
+      <section id="memoriesSection">
+        <h2>🌸 आठवणींचा सुंदर प्रवास 🌸</h2>
+        <p class="memory-message">
+          ४० वर्षांचा हा प्रवास म्हणजे प्रेम, कला, संस्कृती आणि असंख्य सुंदर
+          आठवणींचा अनमोल ठेवा आहे.
+        </p>
+
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+        <div class="gallery-controls">
+          <button
+            class="gallery-arrow"
+            onclick="changeGallery(-1)"
+            aria-label="मागील फोटो"
+          >
+            ❮
+          </button>
+          <div class="gallery-dots" id="galleryDots"></div>
+          <button
+            class="gallery-arrow"
+            onclick="changeGallery(1)"
+            aria-label="पुढील फोटो"
+          >
+            ❯
+          </button>
+        </div>
+        <p class="gallery-hint">
+          ✨ राधाकृष्ण नृत्य पथक - ४० वा वर्धापन दिन ✨
+        </p>
+      </section>
+    </div>
+
+    <!-- NEXT EVENT BANNER PAGE -->
+    <div id="nextEventPage">
+      <header class="memories-page-header">
+        <div class="title-with-logos">
+          <img src="./logo1.jpeg" alt="RK Logo" />
+          <h1>राधाकृष्ण नृत्य पथक</h1>
+          <img src="./logo2.jpeg" alt="Radha Krishna Logo" />
+        </div>
+        <h2>🏆 जंगी सामना 🏆</h2>
+        <button class="event-back-btn" onclick="backToMemories()">
+          ← आठवणींच्या पेजवर परत जा
+        </button>
+      </header>
+
+      <section>
+        <h2>🔥 महासंग्रामाची भव्य तयारी! 🔥</h2>
+        <img
+          class="event-banner"
+          src="./samana-banner.jpg"
+          alt="जंगी सामन्याचा बॅनर"
+          onerror="
+            this.style.display = 'none';
+            document.getElementById('bannerMissing').style.display = 'block';
+          "
+        />
+        <p
+          id="bannerMissing"
+          style="display: none; color: #ffe4a1; line-height: 2"
+        >
+          बॅनर दिसण्यासाठी samana-banner.jpg ही फाइल index.html च्या त्याच
+          फोल्डरमध्ये ठेवा.
+        </p>
+      </section>
+    </div>
+
+    <!-- PHOTO FULL-SCREEN VIEW -->
+    <div
+      class="lightbox"
+      id="photoLightbox"
+      onclick="closeLightbox(event)"
+      aria-label="फोटो मोठ्या आकारात"
+    >
+      <button
+        class="lightbox-close"
+        onclick="closeLightbox()"
+        aria-label="बंद करा"
+      >
+        ×
+      </button>
+      <button
+        class="lightbox-arrow lightbox-prev"
+        onclick="stepLightbox(-1, event)"
+        aria-label="मागील फोटो"
+      >
+        ❮
+      </button>
+      <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightboxImage" src="" alt="मोठा फोटो" />
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+      <button
+        class="lightbox-arrow lightbox-next"
+        onclick="stepLightbox(1, event)"
+        aria-label="पुढील फोटो"
+      >
+        ❯
+      </button>
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      // ५० फोटो: memories फोल्डरमध्ये photo1.jpeg ते photo50.jpeg या नावांनी ठेवा.
+      // प्रत्येक फोटोचे वर्ष हवे असल्यास years यादीत बदला.
+      const years = Array.from({ length: 50 }, () => "वर्ष नमूद करा");
+
+      const memoryPhotos = Array.from({ length: 50 }, (_, index) => ({
+        src: `./memories/photo${index + 1}.jpg`,
+        year: years[index],
+        number: index + 1,
+      }));
+
+      let galleryIndex = 0;
+      let galleryTimer = null;
+      let lightboxIndex = 0;
+
+      async function shareInvitationOnWhatsApp() {
+        const websiteLink = window.location.href.split("#")[0];
+
+        const message =
+          "🙏 सस्नेह निमंत्रण 🙏\n\n" +
+          "राधाकृष्ण नृत्य पथकाचा ४० वा वर्धापन दिन.\n\n" +
+          "📅 दिनांक: २६ डिसेंबर २०२६\n\n" +
+          "🕙 वेळ: सकाळी १०:०० वाजता\n\n" +
+          "📍 ठिकाण: कोतवाल रेवाडी, पोलादपूर, रायगड.\n\n" +
+          "🌐 संपूर्ण निमंत्रण पाहण्यासाठी वेबसाइटला भेट द्या:\n" +
+          websiteLink;
+
+        try {
+          const response = await fetch("./radhakrishna-banner-hd.png");
+          if (!response.ok)
+            throw new Error("Banner image could not be loaded.");
+
+          const imageBlob = await response.blob();
+          const bannerFile = new File(
+            [imageBlob],
+            "radhakrishna-invitation.png",
+            {
+              type: imageBlob.type || "image/png",
+            },
+          );
+
+          // Share image and invitation text together. On supported phones,
+          // WhatsApp receives the image with the message as its caption.
+          if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [bannerFile] })
+          ) {
+            await navigator.share({
+              files: [bannerFile],
+              title: "राधाकृष्ण नृत्य पथक - ४० वा वर्धापन दिन",
+              text: message,
+            });
+            return;
+          }
+
+          throw new Error(
+            "This browser does not support sharing an image and text together.",
+          );
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+
+          // Fallback: open WhatsApp with the clickable text/link and download
+          // the banner separately because wa.me cannot attach an image file.
+          const downloadLink = document.createElement("a");
+          downloadLink.href = "./radhakrishna-banner-hd.png";
+          downloadLink.download = "radhakrishna-invitation.png";
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          downloadLink.remove();
+
+          window.open(
+            "https://wa.me/?text=" + encodeURIComponent(message),
+            "_blank",
+            "noopener,noreferrer",
+          );
+
+          alert(
+            "या ब्राउझरमध्ये फोटो आणि मेसेज एकत्र पाठवण्याची सुविधा उपलब्ध नाही. बॅनर डाउनलोड झाला आहे; WhatsApp मध्ये तो फोटो मेसेजसोबत जोडा.",
+          );
+        }
+      }
+
+      function showNextEvent() {
+        document.getElementById("memoriesPage").style.display = "none";
+        document.getElementById("nextEventPage").style.display = "block";
+        if (galleryTimer) {
+          clearInterval(galleryTimer);
+          galleryTimer = null;
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function backToMemories() {
+        document.getElementById("nextEventPage").style.display = "none";
+        document.getElementById("memoriesPage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        startGalleryAutoSlide();
+      }
+
+      function buildGallery() {
+        const track = document.getElementById("galleryTrack");
+        track.innerHTML = "";
+
+        // एका स्लाइडमध्ये ४ फोटो; मोबाईलवर २ x २ अशा रचनेत दिसतील.
+        for (let i = 0; i < memoryPhotos.length; i += 4) {
+          const page = document.createElement("div");
+          page.className = "memory-page";
+
+          memoryPhotos.slice(i, i + 4).forEach((photo) => {
+            const card = document.createElement("div");
+            card.className = "memory-card";
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-label", `फोटो ${photo.number} मोठा पाहा`);
+            card.addEventListener("click", () =>
+              openLightbox(photo.number - 1),
+            );
+            card.addEventListener("keydown", (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openLightbox(photo.number - 1);
+              }
+            });
+
+            const wrap = document.createElement("div");
+            wrap.className = "memory-photo-wrap";
+
+            const img = document.createElement("img");
+            img.src = photo.src;
+            img.alt = `आठवणींचा फोटो ${photo.number}`;
+            img.loading = "lazy";
+            img.onerror = function () {
+              this.style.display = "none";
+              const error = document.createElement("div");
+              error.className = "photo-placeholder";
+              error.textContent = `फोटो सापडला नाही: photo${photo.number}.jpg`;
+              wrap.appendChild(error);
+            };
+
+            const year = document.createElement("div");
+            year.className = "memory-year";
+            year.textContent = `वर्ष : ${photo.year}`;
+
+            wrap.appendChild(img);
+            card.appendChild(wrap);
+            card.appendChild(year);
+            page.appendChild(card);
+          });
+
+          track.appendChild(page);
+        }
+
+        buildGalleryDots();
+        updateGallery();
+      }
+
+      function goNext() {
+        document.getElementById("frontPage").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showProgramOutline() {
+        document.getElementById("secondPage").style.display = "none";
+        document.getElementById("programOutlinePage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function backToInvitationFromProgram() {
+        document.getElementById("programOutlinePage").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showMemories() {
+        document.getElementById("secondPage").style.display = "none";
+        document.getElementById("memoriesPage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        startGalleryAutoSlide();
+      }
+
+      function backToInvitation() {
+        document.getElementById("memoriesPage").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateGallery() {
+        const track = document.getElementById("galleryTrack");
+        track.style.transform = `translateX(-${galleryIndex * 100}%)`;
+        document.querySelectorAll(".gallery-dot").forEach((dot, index) => {
+          dot.classList.toggle("active", index === galleryIndex);
+        });
+      }
+
+      function buildGalleryDots() {
+        const dots = document.getElementById("galleryDots");
+        const pages = document.querySelectorAll(".memory-page").length;
+        dots.innerHTML = "";
+
+        for (let i = 0; i < pages; i++) {
+          const dot = document.createElement("button");
+          dot.className = "gallery-dot";
+          dot.type = "button";
+          dot.setAttribute("aria-label", `फोटो स्लाइड ${i + 1}`);
+          dot.addEventListener("click", () => {
+            galleryIndex = i;
+            updateGallery();
+            restartGalleryAutoSlide();
+          });
+          dots.appendChild(dot);
+        }
+      }
+
+      function updateGallery() {
+        const track = document.getElementById("galleryTrack");
+        track.style.transform = `translateX(-${galleryIndex * 100}%)`;
+        document.querySelectorAll(".gallery-dot").forEach((dot, index) => {
+          dot.classList.toggle("active", index === galleryIndex);
+        });
+      }
+
+      function changeGallery(direction) {
+        const pages = document.querySelectorAll(".memory-page").length;
+        galleryIndex = (galleryIndex + direction + pages) % pages;
+        updateGallery();
+        restartGalleryAutoSlide();
+      }
+
+      function startGalleryAutoSlide() {
+        if (galleryTimer) return;
+        galleryTimer = setInterval(() => {
+          const pages = document.querySelectorAll(".memory-page").length;
+          galleryIndex = (galleryIndex + 1) % pages;
+          updateGallery();
+        }, 10000);
+      }
+
+      function restartGalleryAutoSlide() {
+        if (galleryTimer) clearInterval(galleryTimer);
+        galleryTimer = null;
+        startGalleryAutoSlide();
+      }
+
+      function openLightbox(index) {
+        lightboxIndex = index;
+        updateLightbox();
+        document.getElementById("photoLightbox").classList.add("open");
+        document.body.classList.add("lightbox-open");
+      }
+
+      function updateLightbox() {
+        const photo = memoryPhotos[lightboxIndex];
+        const image = document.getElementById("lightboxImage");
+        image.src = photo.src;
+        image.alt = `आठवणींचा फोटो - ${photo.year}`;
+        document.getElementById("lightboxCaption").textContent =
+          `वर्ष : ${photo.year}`;
+      }
+
+      function stepLightbox(direction, event) {
+        if (event) event.stopPropagation();
+        lightboxIndex =
+          (lightboxIndex + direction + memoryPhotos.length) %
+          memoryPhotos.length;
+        updateLightbox();
+      }
+
+      function closeLightbox(event) {
+        if (event && event.target !== document.getElementById("photoLightbox"))
+          return;
+        document.getElementById("photoLightbox").classList.remove("open");
+        document.body.classList.remove("lightbox-open");
+      }
+
+      document.addEventListener("keydown", (event) => {
+        const lightbox = document.getElementById("photoLightbox");
+        if (!lightbox.classList.contains("open")) return;
+        if (event.key === "ArrowRight") stepLightbox(1);
+        if (event.key === "ArrowLeft") stepLightbox(-1);
+        if (event.key === "Escape") closeLightbox();
+      });
+
+      // Create a gentle continuous shower of peacock feathers.
+      function startPeacockFeatherAnimation() {
+        const layer = document.getElementById("featherRain");
+        if (!layer || layer.childElementCount) return;
+
+        const featherCount = window.innerWidth < 600 ? 10 : 16;
+        for (let i = 0; i < featherCount; i++) {
+          const feather = document.createElement("img");
+          feather.className = "falling-feather";
+          feather.src =
+            "data:image/svg+xml;charset=utf-8," +
+            encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="260" viewBox="0 0 120 260">
+<defs><linearGradient id="shaft" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a5b18"/><stop offset=".5" stop-color="#f8e5a2"/><stop offset="1" stop-color="#8a5b18"/></linearGradient><radialGradient id="eye" cx="50%" cy="43%" r="60%"><stop offset="0" stop-color="#132b79"/><stop offset=".28" stop-color="#0879ad"/><stop offset=".48" stop-color="#12a77b"/><stop offset=".68" stop-color="#e5bd38"/><stop offset=".84" stop-color="#16814e"/><stop offset="1" stop-color="#064a35"/></radialGradient></defs>
+<g fill="none" stroke-linecap="round"><path d="M60 252 C52 194 56 117 59 24" stroke="url(#shaft)" stroke-width="3.4"/><path d="M58 222 Q20 177 13 110 M59 207 Q94 160 106 98 M58 188 Q25 145 22 83 M60 169 Q94 132 98 68 M59 145 Q36 111 36 58 M60 124 Q82 94 83 48" stroke="#27834f" stroke-width="2" opacity=".9"/><path d="M58 225 Q30 186 7 160 M59 215 Q91 183 113 147 M58 192 Q27 160 9 128 M60 177 Q91 148 111 115 M59 153 Q37 126 20 97 M60 137 Q82 112 100 82" stroke="#54a94c" stroke-width="1.8" opacity=".9"/></g>
+<path d="M60 15 C34 7 14 26 16 55 C18 82 39 104 60 116 C82 103 103 81 104 54 C106 26 85 7 60 15Z" fill="#14764c" stroke="#d9b64b" stroke-width="3"/><path d="M60 24 C39 17 25 33 28 55 C31 75 47 91 60 100 C74 91 89 75 92 55 C95 33 80 17 60 24Z" fill="#20a56c" stroke="#e7c64c" stroke-width="2"/><ellipse cx="60" cy="57" rx="20" ry="34" fill="url(#eye)" stroke="#e8cf65" stroke-width="2"/><ellipse cx="60" cy="58" rx="10" ry="22" fill="#113c88" opacity=".92"/><ellipse cx="60" cy="58" rx="5" ry="14" fill="#071d61"/><path d="M60 24 C60 68 60 150 60 252" stroke="#d9bd71" stroke-width="1.3" opacity=".85"/></svg>`);
+          feather.alt = "";
+          feather.draggable = false;
+
+          const size = 38 + Math.random() * 38;
+          feather.style.setProperty("--left", `${Math.random() * 100}%`);
+          feather.style.setProperty("--size", `${size}px`);
+          feather.style.setProperty("--duration", `${8 + Math.random() * 8}s`);
+          feather.style.setProperty("--delay", `${-Math.random() * 16}s`);
+          feather.style.setProperty(
+            "--drift",
+            `${-100 + Math.random() * 200}px`,
+          );
+          feather.style.setProperty(
+            "--spin",
+            `${180 + Math.random() * 540}deg`,
+          );
+          layer.appendChild(feather);
+        }
+      }
+
+      startPeacockFeatherAnimation();
+      buildGallery();
+    </script>
+  </body>
+</html>
